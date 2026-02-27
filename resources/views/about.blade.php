@@ -560,6 +560,9 @@
                     <a href="{{ route('cart.index') }}">Корзина</a>
                     <a href="{{ route('orders.index') }}">Заказы</a>
                     <a href="{{ route('profile.edit') }}">Профиль</a>
+                    @if(auth()->user()?->role === 'admin')
+                        <a href="{{ url('/admin') }}">Админка</a>
+                    @endif
                 </nav>
             @endif
             <!-- Конец блока -->
@@ -619,6 +622,7 @@
                                     
                                     <div class="product-actions">
                                         <button class="btn btn-outline" 
+                                            data-id="{{ $product->id }}"
                                             data-name="{{ addslashes($product->name) }}"
                                             data-price="{{ number_format($product->price, 0, '.', ' ') }} ₽"
                                             data-desc="{{ addslashes($product->description ?? 'Описание отсутствует.') }}"
@@ -742,7 +746,7 @@
             const img2 = btn.getAttribute('data-img2');
             const quantity = btn.getAttribute('data-quantity');
 
-            const productId = btn.closest('.product-card').querySelector('input[name="product_id"]').value;
+            const productId = btn.getAttribute('data-id');
 
             // Заполняем текстовые данные
             document.getElementById('modalTitle').textContent = name;
